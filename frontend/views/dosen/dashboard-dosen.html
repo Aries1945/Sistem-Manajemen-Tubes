@@ -59,19 +59,19 @@
                 <i data-lucide="clipboard-list" class="w-5 h-5 mr-3"></i>
                 Tugas Besar
             </a>
-            <a href="#" onclick="showSection('groups')" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
+            <a href="group-management.html" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
                 <i data-lucide="users" class="w-5 h-5 mr-3"></i>
                 Kelompok Mahasiswa
             </a>
-            <a href="#" onclick="showSection('assessment')" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
+            <a href="grading-system.html" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
                 <i data-lucide="star" class="w-5 h-5 mr-3"></i>
                 Penilaian
             </a>
-            <a href="#" onclick="showSection('rubric')" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
+            <a href="assessment-rubric.html" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
                 <i data-lucide="file-text" class="w-5 h-5 mr-3"></i>
                 Rubrik Penilaian
             </a>
-            <a href="#" onclick="showSection('schedule')" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
+            <a href="assessment-schedule.html" class="nav-item flex items-center px-6 py-3 text-gray-600 hover:bg-gray-100">
                 <i data-lucide="calendar" class="w-5 h-5 mr-3"></i>
                 Jadwal Penilaian
             </a>
@@ -334,21 +334,21 @@
                                     <p class="text-sm text-gray-500">Tugas baru</p>
                                 </div>
                             </button>
-                            <button onclick="showSection('groups')" class="flex items-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition duration-200">
+                            <button onclick="goToGroupManagement()" class="flex items-center p-4 bg-green-50 hover:bg-green-100 rounded-lg transition duration-200">
                                 <i data-lucide="users" class="w-8 h-8 text-green-600 mr-3"></i>
                                 <div class="text-left">
                                     <p class="font-medium text-gray-900">Kelola Kelompok</p>
-                                    <p class="text-sm text-gray-500">Atur mahasiswa</p>
+                                    <p class="text-sm text-gray-500">Atur kelompok mahasiswa</p>
                                 </div>
                             </button>
-                            <button onclick="showSection('assessment')" class="flex items-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition duration-200">
+                            <button onclick="goToAssessment()" class="flex items-center p-4 bg-purple-50 hover:bg-purple-100 rounded-lg transition duration-200">
                                 <i data-lucide="star" class="w-8 h-8 text-purple-600 mr-3"></i>
                                 <div class="text-left">
                                     <p class="font-medium text-gray-900">Beri Nilai</p>
                                     <p class="text-sm text-gray-500">Input penilaian</p>
                                 </div>
                             </button>
-                            <button onclick="showSection('rubric')" class="flex items-center p-4 bg-orange-50 hover:bg-orange-100 rounded-lg transition duration-200">
+                            <button onclick="goToRubric()" class="flex items-center p-4 bg-orange-50 hover:bg-orange-100 rounded-lg transition duration-200">
                                 <i data-lucide="file-text" class="w-8 h-8 text-orange-600 mr-3"></i>
                                 <div class="text-left">
                                     <p class="font-medium text-gray-900">Buat Rubrik</p>
@@ -413,15 +413,59 @@
             </div>
 
             <div id="groups-section" class="hidden fade-in">
-                <div class="bg-white rounded-lg shadow-sm">
-                    <div class="p-6 border-b">
-                        <h3 class="text-lg font-medium text-gray-900">Kelompok Mahasiswa</h3>
+                <!-- Group Overview Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-6">
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="users" class="w-6 h-6 text-blue-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-2xl font-bold text-gray-900">15</p>
+                                <p class="text-sm text-gray-500">Total Kelompok</p>
+                            </div>
+                        </div>
                     </div>
-                    <div class="p-6">
-                        <p class="text-gray-600">Fitur manajemen kelompok akan dikembangkan di sini...</p>
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="check-circle" class="w-6 h-6 text-green-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-2xl font-bold text-gray-900">12</p>
+                                <p class="text-sm text-gray-500">Kelompok Lengkap</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-yellow-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="user-plus" class="w-6 h-6 text-yellow-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-2xl font-bold text-gray-900">8</p>
+                                <p class="text-sm text-gray-500">Mahasiswa Unassigned</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-lg shadow-sm p-6">
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                                <i data-lucide="target" class="w-6 h-6 text-purple-600"></i>
+                            </div>
+                            <div class="ml-4">
+                                <p class="text-2xl font-bold text-gray-900">3-4</p>
+                                <p class="text-sm text-gray-500">Anggota per Kelompok</p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-            </div>
+
+                <!-- Quick Actions -->
+                <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+                    <h3 class="text-lg font-medium text-gray-900 mb-4">Quick Actions</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <button onclick="showCreateGroupModal()" class="flex items-center p-4
 
             <div id="assessment-section" class="hidden fade-in">
                 <div class="bg-white rounded-lg shadow-sm">
@@ -588,6 +632,22 @@
             if (confirm('Apakah Anda yakin ingin logout?')) {
                 window.location.href = 'index.html';
             }
+        }
+
+        function goToGroupManagement() {
+            window.location.href = 'group-management.html';
+        }
+
+        function goToAssessment() {
+            window.location.href = 'grading-system.html';
+        }
+
+        function goToRubric() {
+            window.location.href = 'assessment-rubric.html';
+        }
+
+        function goToSchedule() {
+            window.location.href = 'assessment-schedule.html';
         }
 
         // Handle responsive behavior
